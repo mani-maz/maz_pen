@@ -1,0 +1,6 @@
+# Keep shell scripts with LF line endings even when committed from Windows (CRLF would break them on the CI runner)
+* text=auto
+*.sh text eol=lf
+*.ttf binary
+*.ico binary
+*.png binary

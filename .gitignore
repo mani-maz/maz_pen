@@ -1,0 +1,14 @@
+# build output
+build/
+dist/
+*.exe
+*.o
+*.res
+# editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+# local test binaries
+engine_tests
+t
