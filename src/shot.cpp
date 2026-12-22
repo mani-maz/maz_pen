@@ -25,8 +25,7 @@ bool captureComposite(Layer& out) {
 
 bool askPath(bool save, wchar_t* path, const wchar_t* filter, const wchar_t* ext) {
   OPENFILENAMEW ofn = {};
-  ofn.lStructSize = sizeof(ofn); ofn.hwndmani-maz = A.ui; ofn.lpstrFilter = filter; ofn.lpstrFile = path; ofn.nMaxFile = MAX_PATH;
-  ofn.lpstrDefExt = ext; ofn.Flags = OFN_NOCHANGEDIR | (save ? OFN_OVERWRITEPROMPT : OFN_FILEMUSTEXIST);
+ofn.lStructSize = sizeof(ofn); ofn.hwndOwner = A.ui; ofn.lpstrFilter = filter; ofn.lpstrFile = path; ofn.nMaxFile = MAX_PATH;  ofn.lpstrDefExt = ext; ofn.Flags = OFN_NOCHANGEDIR | (save ? OFN_OVERWRITEPROMPT : OFN_FILEMUSTEXIST);
   bool ok = save ? GetSaveFileNameW(&ofn) : GetOpenFileNameW(&ofn);
   SetWindowPos(A.canvas, HWND_TOPMOST, 0, 0, 0, 0, SWP_NOMOVE | SWP_NOSIZE | SWP_NOACTIVATE);
   return ok;

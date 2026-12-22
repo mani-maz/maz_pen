@@ -682,7 +682,9 @@ void pickCustomColor() {
   PK k = propKind();
   uint32_t cur = curColorOf(k);
   CHOOSECOLORW cc = {};
-  cc.lStructSize = sizeof(cc); cc.hwndmani-maz = A.ui; cc.lpCustColors = custom;
+cc.lStructSize = sizeof(cc);
+cc.hwndOwner = A.ui;
+cc.lpCustColors = custom;
   cc.rgbResult = RGB((cur >> 16) & 255, (cur >> 8) & 255, cur & 255); cc.Flags = CC_FULLOPEN | CC_RGBINIT;
   if (ChooseColorW(&cc)) {
     uint32_t c = 0xFF000000u | (GetRValue(cc.rgbResult) << 16) | (GetGValue(cc.rgbResult) << 8) | GetBValue(cc.rgbResult);

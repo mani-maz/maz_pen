@@ -580,8 +580,7 @@ void canvasClear() {
 void doSavePng() {
   wchar_t path[MAX_PATH] = L"drawings.png";
   OPENFILENAMEW ofn = {};
-  ofn.lStructSize = sizeof(ofn); ofn.hwndmani-maz = A.ui; ofn.lpstrFilter = L"PNG (transparent)\0*.png\0";
-  ofn.lpstrFile = path; ofn.nMaxFile = MAX_PATH; ofn.lpstrDefExt = L"png"; ofn.Flags = OFN_OVERWRITEPROMPT | OFN_NOCHANGEDIR;
+ofn.lStructSize = sizeof(ofn); ofn.hwndOwner = A.ui; ofn.lpstrFilter = L"PNG (transparent)\0*.png\0";  ofn.lpstrFile = path; ofn.nMaxFile = MAX_PATH; ofn.lpstrDefExt = L"png"; ofn.Flags = OFN_OVERWRITEPROMPT | OFN_NOCHANGEDIR;
   if (GetSaveFileNameW(&ofn)) { if (!exportDrawingsPng(path)) MessageBoxW(A.ui, L"Could not save the image.", APP_NAME, MB_ICONWARNING); }
   SetWindowPos(A.canvas, HWND_TOPMOST, 0, 0, 0, 0, SWP_NOMOVE | SWP_NOSIZE | SWP_NOACTIVATE);
 }
