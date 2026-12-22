@@ -167,7 +167,7 @@ version, input device and monitor setup, which helps a lot). Pull requests are w
 
 ## Author
 
-Made by **mani_maz**.
+Made by **mani-maz**.
 
 ## License
 
